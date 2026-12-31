@@ -25,23 +25,37 @@ Employee records are scattered across Excel and CSV files, making it difficult f
 
 ## 4. Employee Fields
 
+### 4.1 Personal and Contact Details
+
 | Field | Required | Notes |
 |-------|----------|-------|
 | Employee ID | Yes | Proposed decision: unique, system-generated or manually assigned — pending team review |
 | First name | Yes | Proposed decision |
 | Last name | Yes | Proposed decision |
+| Country code | No | Proposed decision: store phone dialing code as a string (e.g. +91); required when a phone number is provided; included in import/export fields |
 | Phone | Optional | Proposed decision |
 | Personal email | Optional | Proposed decision |
 | Work email | Yes | Proposed decision: must be unique |
-| Department | Yes | Proposed decision |
-| Seniority | Yes | Proposed decision: Junior, Senior, Manager |
+
+### 4.2 Organizational Details
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| Department name | Yes | Proposed decision |
+| Seniority | Yes | Proposed decision: Junior, Senior, Manager; kept separate from designation |
+| Designation | No | Proposed decision: examples include FDE, Full Stack Developer, Cloud Engineer; separate field from seniority |
 | Reporting manager | Optional | Proposed decision |
 | Current project | Optional | Proposed decision |
+
+### 4.3 HR and Employment Details
+
+| Field | Required | Notes |
+|-------|----------|-------|
 | Employee status | Yes | Proposed decision: one status per employee |
 | Start date | Yes | Proposed decision |
 | End date | Optional | Proposed decision |
 
-**Proposed decisions requiring team review:** Required vs. optional designation for each field, whether Employee ID is system-generated or manually assigned, and whether seniority values are fixed or configurable.
+**Proposed decisions requiring team review:** Required vs. optional designation for each field, whether Employee ID is system-generated or manually assigned, whether seniority values are fixed or configurable, whether designation values are fixed or configurable, and country code handling rules.
 
 ## 5. Employee Statuses
 
@@ -69,6 +83,7 @@ Valid statuses for the MVP:
 - No indirect reporting cycles are allowed.
 - Terminated records remain in the system.
 - One current project per employee for the MVP.
+- Country code is stored as a string (e.g. +91) and is required when a phone number is provided.
 
 ## 7. Import Rules
 
@@ -78,6 +93,7 @@ Valid statuses for the MVP:
 - Provide a preview before confirmation.
 - Reject the entire batch if any row is invalid.
 - Do not overwrite existing employees.
+- Import fields include country code when a phone number is provided.
 - Proposed file size and row limits pending team review (for example, maximum 10 MB file size and 5,000 rows per import).
 
 ## 8. Export Rules
@@ -113,6 +129,7 @@ The following are proposed decisions requiring team approval:
 - Required vs. optional designation for each employee field.
 - Maximum file size and row limits for CSV/XLSX import.
 - Whether seniority values (Junior, Senior, Manager) are fixed or configurable.
+- Whether designation values (e.g. FDE, Full Stack Developer, Cloud Engineer) are fixed or configurable.
 - Session timeout duration for the single HR account.
 
 ## 12. Acceptance Criteria
@@ -128,6 +145,9 @@ The following are proposed decisions requiring team approval:
 - [ ] Employee ID and work email are unique.
 - [ ] End date cannot precede start date.
 - [ ] Employees cannot report to themselves; no indirect reporting cycles.
+- [ ] Country code is stored as a string (e.g. +91) and is required when a phone number is provided.
+- [ ] Country code is included in CSV/XLSX import and export fields.
+- [ ] Designation is a separate field from seniority (examples: FDE, Full Stack Developer, Cloud Engineer).
 - [ ] Terminated records remain in the system.
 - [ ] No employee login or multi-role RBAC is implemented.
 - [ ] No real employee data is committed to Git.
