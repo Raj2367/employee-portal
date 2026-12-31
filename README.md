@@ -86,6 +86,8 @@ Copy `.env.example` to `.env` and fill in local values before running the server
 ## Documentation
 
 - [Team Onboarding Guide](docs/TEAM_ONBOARDING.md)
+- [Project Scope](docs/PROJECT_SCOPE.md)
+- [Architecture](docs/ARCHITECTURE.md)
 
 ## License
 
