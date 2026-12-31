@@ -64,12 +64,11 @@ employee-portal/
 │   │   ├── middleware/
 │   │   ├── services/
 │   │   ├── utils/
-│   │   └── config/
+│   │   ├── config/
+│   │   └── app-constants/
 │   ├── uploads/            # Uploaded employee files (gitignored)
-│   ├── sample-data/        # Synthetic CSV/XLSX samples (committed)
 │   ├── package.json
-│   ├── tsconfig.json
-│   └── .env.example
+│   └── tsconfig.json
 ├── docs/
 │   └── TEAM_ONBOARDING.md
 ├── .gitignore
@@ -81,6 +80,8 @@ employee-portal/
 ## Getting Started
 
 See [Team Onboarding](docs/TEAM_ONBOARDING.md) for setup, Git workflow, and contribution guidelines.
+
+Copy `.env.example` to `.env` and fill in local values before running the server.
 
 ## Documentation
 

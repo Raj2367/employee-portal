@@ -158,10 +158,6 @@ vite.config.ts.timestamp-*
 
 # Uploaded employee files (server uploads)
 uploads/
-employee-uploads/
-
-# Allow synthetic sample data files to be committed
-!sample-data/
 
 # IDE generated files
 .vscode/
